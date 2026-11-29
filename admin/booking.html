@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Booking detail · DreamVoyagers</title>
-<meta name="description" content="DreamVoyagers operations dashboard (prototype).">
+<title>Booking detail · ArrivalMates</title>
+<meta name="description" content="ArrivalMates operations dashboard (prototype).">
 <meta name="theme-color" content="#0AA493">
-<meta property="og:title" content="Booking detail · DreamVoyagers">
-<meta property="og:description" content="DreamVoyagers operations dashboard (prototype).">
+<meta property="og:title" content="Booking detail · ArrivalMates">
+<meta property="og:description" content="ArrivalMates operations dashboard (prototype).">
 <link rel="icon" href="../assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../assets/css/styles.css">
@@ -18,7 +18,7 @@
 
 <div class="admin-shell">
   <aside class="admin-side">
-    <a class="brand" href="../admin/index.html"><span class="ft-logo"><img src="../assets/img/logo-mark.png" alt="" height="36"><span>Dream<b>Voyagers</b></span></span></a>
+    <a class="brand" href="../admin/index.html"><span class="ft-logo"><img src="../assets/img/logo-mark.png" alt="" height="36"><span>Arrival<b>Mates</b></span></span></a>
     <nav><a href="../admin/index.html" class=""><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard</a><a href="../admin/index.html?view=arrivals" class=""><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-7-9 9-2-5-5-2zm9 2 2 5 4-9"/></svg> Upcoming arrivals</a><a href="../admin/index.html?view=packages" class=""><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 3 11V4h7z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg> Packages</a><a href="../admin/index.html?view=enquiries" class=""><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Enquiries</a><a href="../index.html" target="_blank"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> View website</a><a href="../admin/login.html" id="logout"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 4v16"/></svg> Sign out</a></nav>
     <p class="small mt-4" style="color:#8FA0BA">Signed in as <b style="color:#fff">Sarneela</b><br>Operations · prototype</p>
   </aside>
@@ -51,7 +51,7 @@
 (function(){ const $=DV.$; const b=DV.store.get(DV.qs('ref')); if(!b){ document.querySelector('.admin-main').innerHTML='<div class="alert alert-warn">Booking not found. <a href="index.html">Back</a></div>'; return; } const p=DV.pkg(b.pkg);
   function render(){ $('#bk-title').textContent=b.ref+' · '+b.traveller.name; $('#bk-sub').textContent=p.name+(b.addons.length?' + '+b.addons.map(a=>DV.addon(a).name).join(', '):'')+' · created '+DV.fmtDateTime(b.created); $('#bk-badge').innerHTML=`<span class="badge s-${b.status}" style="font-size:.95rem">${DV.statusLabel(b.status)}</span>`;
     const t=b.traveller,a=b.arrival; $('#bk-trav').innerHTML=`<dt>Name</dt><dd><b>${t.name}</b></dd><dt>Nationality</dt><dd>${t.nationality}</dd><dt>Date of birth</dt><dd>${DV.fmtDate(t.dob)}</dd><dt>Email / phone</dt><dd>${t.email}<br>${t.phone}</dd><dt>Institution</dt><dd>${t.institution||'—'}</dd><dt>Food</dt><dd>${t.diet}</dd><dt>Access needs</dt><dd>${t.access||'—'}</dd><dt>Arrival</dt><dd><b>${DV.fmtDate(a.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b> · ${a.flight} ${a.time?'· '+a.time:''} · ${a.airport}</dd><dt>Customer notes</dt><dd>${a.notes||'—'}</dd>`;
-    const k=b.booker; $('#bk-booker').innerHTML=`<dt>Name</dt><dd>${k.name} ${k.sameAsTraveller?'<span class="muted small">(is the traveller)</span>':''}</dd><dt>Email / phone</dt><dd>${k.email}<br>${k.phone}</dd><dt>Country</dt><dd>${k.country}</dd><dt>WhatsApp</dt><dd><a href="${DV.wa('Hi '+k.name.split(' ')[0]+', this is DreamVoyagers about booking '+b.ref+'. ')}" target="_blank">Open chat</a></dd>`;
+    const k=b.booker; $('#bk-booker').innerHTML=`<dt>Name</dt><dd>${k.name} ${k.sameAsTraveller?'<span class="muted small">(is the traveller)</span>':''}</dd><dt>Email / phone</dt><dd>${k.email}<br>${k.phone}</dd><dt>Country</dt><dd>${k.country}</dd><dt>WhatsApp</dt><dd><a href="${DV.wa('Hi '+k.name.split(' ')[0]+', this is ArrivalMates about booking '+b.ref+'. ')}" target="_blank">Open chat</a></dd>`;
     $('#bk-pay').innerHTML=`<dt>Status</dt><dd><b>${b.payment.status}</b></dd><dt>Amount</dt><dd>${DV.money(b.total)} NZD</dd><dt>Method</dt><dd>${b.payment.method||'—'}</dd><dt>Stripe ref</dt><dd><code class="small">${b.payment.id}</code></dd><dt>Paid at</dt><dd>${DV.fmtDateTime(b.payment.paidAt)}</dd>`;
     $('#bk-notes').innerHTML=(b.notes||[]).slice().reverse().map(([d,who,txt])=>`<div class="note">${txt}<small>${who} · ${DV.fmtDateTime(d)}</small></div>`).join('')||'<p class="muted small">No notes yet.</p>';
     $('#bk-hist').innerHTML=(b.history||[]).slice().reverse().map(([d,s,who])=>`<li><span><span class="badge s-${s}">${DV.statusLabel(s)}</span></span><span class="muted small">${who} · ${DV.fmtDateTime(d)}</span></li>`).join('');

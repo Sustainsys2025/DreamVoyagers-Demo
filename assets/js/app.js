@@ -1,4 +1,4 @@
-/* DreamVoyagers — shared behaviour (prototype). Data persists in localStorage. */
+/* ArrivalMates — shared behaviour (prototype). Data persists in localStorage. */
 (function () {
   const DV = window.DV;
   const $ = (s, r = document) => r.querySelector(s);
@@ -12,7 +12,7 @@
   DV.addon = id => DV.addons.find(a => a.id === id);
   DV.qs = k => new URLSearchParams(location.search).get(k);
   DV.rel = () => (document.body.dataset.root || './');
-  DV.wa = (text) => `https://wa.me/${DV.config.whatsapp}?text=${encodeURIComponent(text || 'Hi DreamVoyagers, I have a question about arriving in Auckland.')}`;
+  DV.wa = (text) => `https://wa.me/${DV.config.whatsapp}?text=${encodeURIComponent(text || 'Hi ArrivalMates, I have a question about arriving in Auckland.')}`;
 
   /* ---- storage ---- */
   const KEY = 'dv_bookings_v1';

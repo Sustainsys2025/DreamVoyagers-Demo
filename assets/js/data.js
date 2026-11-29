@@ -1,19 +1,19 @@
-/* DreamVoyagers — demo data & configuration
+/* ArrivalMates — demo data & configuration
    Package prices confirmed by the client for launch (Nov 2026); add-on prices still indicative. */
 window.DV = window.DV || {}; var DV = window.DV;
 
 DV.config = {
-  brand: 'DreamVoyagers',
+  brand: 'ArrivalMates',
   tagline: 'Your first week in New Zealand, taken care of.',
   city: 'Auckland',
   whatsapp: '6421000000',                 // placeholder — replace with WhatsApp Business number (international format, no +)
-  email: 'hello@dreamvoyagers.co.nz',     // placeholder
+  email: 'hello@arrivalmates.nz',     // placeholder
   phone: '+64 9 000 0000',                // placeholder
   address: '[Street address], Auckland',
   hours: 'Mon–Sat, 8am–8pm NZT · WhatsApp monitored 7 days',
   currency: 'NZD',
   gstNote: 'Prices in NZ dollars and include GST.',
-  refPrefix: 'DV'
+  refPrefix: 'AM'
 };
 
 DV.origins = [
@@ -88,7 +88,7 @@ DV.milestones = [
 ];
 
 DV.faqs = [
-  ['Who will meet me at the airport?', 'A DreamVoyagers arrival host with a named sign, your booking reference and a photo we send you in advance. We track your flight, so if it is delayed we are still there.'],
+  ['Who will meet me at the airport?', 'An ArrivalMates arrival host with a named sign, your booking reference and a photo we send you in advance. We track your flight, so if it is delayed we are still there.'],
   ['Can my parents book and pay for me?', 'Yes. The booking form asks for the person paying and the person travelling separately. Both receive the confirmation and progress updates.'],
   ['Can you open my bank account or get my IRD number?', 'No — and anyone who promises that should worry you. The bank decides on accounts and Inland Revenue issues IRD numbers. We book the appointment, check your documents, come with you (3-Day Starter and above) and explain the process.'],
   ['Do you give immigration or visa advice?', 'No. We are not licensed immigration advisers and we do not advise on visas. We help with the practical things once your visa is sorted.'],
@@ -100,7 +100,7 @@ DV.faqs = [
 
 /* Seed bookings for the demo admin */
 DV.seedBookings = () => [
-  { ref: 'DV-2026-00112', status: 'ready_for_arrival', pkg: 'starter', addons: ['welcomebox'], total: 1578, created: '2026-10-21T09:12:00Z',
+  { ref: 'AM-2026-00112', status: 'ready_for_arrival', pkg: 'starter', addons: ['welcomebox'], total: 1578, created: '2026-10-21T09:12:00Z',
     booker: { name: 'Rajesh Sharma', email: 'rajesh.sharma@example.com', phone: '+91 98100 00000', country: 'India', sameAsTraveller: false },
     traveller: { name: 'Aarav Sharma', email: 'aarav.s@example.com', phone: '+91 98100 00001', nationality: 'India', dob: '2008-02-14', institution: 'AUT', diet: 'Vegetarian', access: '' },
     arrival: { date: '2026-11-04', flight: 'SQ285', time: '10:35', airport: 'AKL', notes: 'First time flying alone. Please send host photo to father too.' },
@@ -109,7 +109,7 @@ DV.seedBookings = () => [
     history: [['2026-10-21T09:12:00Z', 'pending_payment', 'system'], ['2026-10-21T09:14:00Z', 'paid', 'system'], ['2026-10-22T02:00:00Z', 'in_progress', 'Sarneela'], ['2026-10-27T05:30:00Z', 'services_confirmed', 'Sarneela'], ['2026-10-29T22:10:00Z', 'ready_for_arrival', 'Sarneela']],
     notes: [['2026-10-22T02:05:00Z', 'Sarneela', 'Room 14 at Empire Apartments confirmed, check-in from 2pm. Vegetarian pack ordered from Khyber Foods.'], ['2026-10-27T05:32:00Z', 'Sarneela', 'ANZ appointment Thu 6 Nov 10:30, Queen St branch. Reminded Aarav to bring passport + offer letter.']],
     emails: [['2026-10-21T09:14:10Z', 'Payment confirmation'], ['2026-10-21T09:14:12Z', 'Welcome & next steps'], ['2026-10-27T05:33:00Z', 'Accommodation confirmed'], ['2026-10-29T22:11:00Z', 'Pre-arrival instructions']] },
-  { ref: 'DV-2026-00113', status: 'in_progress', pkg: 'premium', addons: [], total: 1899, created: '2026-10-24T14:40:00Z',
+  { ref: 'AM-2026-00113', status: 'in_progress', pkg: 'premium', addons: [], total: 1899, created: '2026-10-24T14:40:00Z',
     booker: { name: 'Li Wei', email: 'liwei@example.cn', phone: '+86 139 0000 0000', country: 'China', sameAsTraveller: true },
     traveller: { name: 'Li Wei', email: 'liwei@example.cn', phone: '+86 139 0000 0000', nationality: 'China', dob: '2004-07-02', institution: 'University of Auckland', diet: 'No restrictions', access: '' },
     arrival: { date: '2026-11-09', flight: 'CA783', time: '14:20', airport: 'AKL', notes: '' },
@@ -118,7 +118,7 @@ DV.seedBookings = () => [
     history: [['2026-10-24T14:40:00Z', 'pending_payment', 'system'], ['2026-10-24T14:42:00Z', 'paid', 'system'], ['2026-10-25T01:00:00Z', 'in_progress', 'Sarneela']],
     notes: [['2026-10-25T01:02:00Z', 'Sarneela', 'Waiting on studio availability at UniLodge; fallback Quest Newmarket.']],
     emails: [['2026-10-24T14:42:10Z', 'Payment confirmation'], ['2026-10-24T14:42:12Z', 'Welcome & next steps']] },
-  { ref: 'DV-2026-00114', status: 'paid', pkg: 'premium', addons: ['welcomebox', 'extra_pax'], total: 2023, created: '2026-10-27T18:05:00Z',
+  { ref: 'AM-2026-00114', status: 'paid', pkg: 'premium', addons: ['welcomebox', 'extra_pax'], total: 2023, created: '2026-10-27T18:05:00Z',
     booker: { name: 'Maria Santos', email: 'maria.santos@example.ph', phone: '+63 917 000 0000', country: 'Philippines', sameAsTraveller: true },
     traveller: { name: 'Maria Santos', email: 'maria.santos@example.ph', phone: '+63 917 000 0000', nationality: 'Philippines', dob: '1988-11-30', institution: 'Middlemore Hospital (employer)', diet: 'No restrictions', access: 'Travelling with two children (6 and 9) — booster seats please' },
     arrival: { date: '2026-11-15', flight: 'PR218', time: '13:55', airport: 'AKL', notes: 'Husband arrives two weeks later.' },
@@ -127,14 +127,14 @@ DV.seedBookings = () => [
     history: [['2026-10-27T18:05:00Z', 'pending_payment', 'system'], ['2026-10-27T18:07:00Z', 'paid', 'system']],
     notes: [],
     emails: [['2026-10-27T18:07:10Z', 'Payment confirmation'], ['2026-10-27T18:07:12Z', 'Welcome & next steps']] },
-  { ref: 'DV-2026-00115', status: 'pending_payment', pkg: 'essential', addons: [], total: 399, created: '2026-10-29T06:30:00Z',
+  { ref: 'AM-2026-00115', status: 'pending_payment', pkg: 'essential', addons: [], total: 399, created: '2026-10-29T06:30:00Z',
     booker: { name: 'Nguyen Thi Lan', email: 'lan.nguyen@example.vn', phone: '+84 90 000 0000', country: 'Vietnam', sameAsTraveller: true },
     traveller: { name: 'Nguyen Thi Lan', email: 'lan.nguyen@example.vn', phone: '+84 90 000 0000', nationality: 'Vietnam', dob: '2005-03-19', institution: 'Unitec', diet: 'Vegan', access: '' },
     arrival: { date: '2026-11-20', flight: 'VN—', time: '', airport: 'AKL', notes: 'Will confirm flight after ticket purchase.' },
     payment: { status: 'pending', id: 'cs_demo_abc', method: '', paidAt: null },
     milestones: { pickup: false, accommodation: false, sim: false, food: false, bank: false, ird: false },
     history: [['2026-10-29T06:30:00Z', 'pending_payment', 'system']], notes: [], emails: [['2026-10-29T06:30:05Z', 'Booking acknowledgement']] },
-  { ref: 'DV-2026-00109', status: 'completed', pkg: 'starter', addons: ['welcomebox'], total: 1578, created: '2026-09-30T11:00:00Z',
+  { ref: 'AM-2026-00109', status: 'completed', pkg: 'starter', addons: ['welcomebox'], total: 1578, created: '2026-09-30T11:00:00Z',
     booker: { name: 'Kim Ji-ho', email: 'jiho.kim@example.kr', phone: '+82 10 0000 0000', country: 'South Korea', sameAsTraveller: true },
     traveller: { name: 'Kim Ji-ho', email: 'jiho.kim@example.kr', phone: '+82 10 0000 0000', nationality: 'South Korea', dob: '2003-09-09', institution: 'Massey University (Albany)', diet: 'No restrictions', access: '' },
     arrival: { date: '2026-10-12', flight: 'KE129', time: '09:50', airport: 'AKL', notes: '' },

@@ -1,4 +1,4 @@
-# DreamVoyagers — prototype website (PoC demo)
+# ArrivalMates — prototype website (PoC demo)
 
 Arrival & settlement platform for newcomers to Auckland. Static prototype built for the client demo:
 no build step, no server — **open `index.html` in any browser** (double-click) and everything works.
@@ -8,7 +8,7 @@ no build step, no server — **open `index.html` in any browser** (double-click)
 | Area | Pages | Notes |
 |---|---|---|
 | Public site | `index.html`, `how-it-works.html`, `packages.html`, `welcome-box.html`, `about.html`, `faq.html`, `contact.html` | Origin selector personalises copy; FAQ, packages and add-ons are driven from `assets/js/data.js` |
-| Booking journey | `book.html` → `checkout.html` → `booking-confirmed.html` / `payment-cancelled.html` | 4-step form (package → booker/traveller → arrival → review). Checkout **simulates Stripe hosted Checkout**: card `4242 4242 4242 4242` succeeds, `4000 0000 0000 0002` is declined. Bookings are saved in the browser (localStorage) with a reference like `DV-2026-00116` |
+| Booking journey | `book.html` → `checkout.html` → `booking-confirmed.html` / `payment-cancelled.html` | 4-step form (package → booker/traveller → arrival → review). Checkout **simulates Stripe hosted Checkout**: card `4242 4242 4242 4242` succeeds, `4000 0000 0000 0002` is declined. Bookings are saved in the browser (localStorage) with a reference like `AM-2026-00116` |
 | Operations dashboard | `admin/login.html` → `admin/index.html` → `admin/booking.html?ref=…` | Any email/password signs in (prototype). Seeded bookings, KPIs, search/filters, status lifecycle with "email customer" toggle, internal notes, service milestones, payment panel, email log. "Reset demo data" restores the seed |
 | Customer accounts (prototype) | `account.html` → `journey.html` | Sign in / create account (localStorage, any password accepted). "My journey" shows the user's bookings — matched by the email on the booking or added by reference — with a status stepper, the six service milestones, arrival details, host card, a personal pre-departure checklist and a flight-update action. Demo: sign in as `rajesh.sharma@example.com`. Production: real auth (magic link / OTP), bookings read from the database by customer id |
 | Legal | `terms.html`, `privacy.html`, `refunds.html` | Placeholders — to be drafted by the client's NZ legal adviser |
@@ -23,7 +23,7 @@ no build step, no server — **open `index.html` in any browser** (double-click)
 ## v2 redesign (Oct 2026) — India launch
 - All seven public pages redesigned: compact layout, quieter type scale, photography instead of illustrations. Shared overrides in `assets/css/theme-v2.css` (loaded on every page after `styles.css`), home-only styles in `assets/css/home.css`. Previous versions kept in `_previous/`.
 - **All nationalities.** `DV.origins` in `data.js` lists the origin countries shown as chips on the home page, with a per-country note in `DV.originNotes` (food packs, language, typical landing time). Add a country in both places and in the booking form's country/nationality selects.
-- **Independent business.** DreamVoyagers is presented as its own company — no group affiliation is mentioned anywhere on the site. The ANZ Pharma colour palette is retained as the brand theme only. Street address is a `[Street address]` placeholder.
+- **Independent business.** ArrivalMates is presented as its own company — no group affiliation is mentioned anywhere on the site. The ANZ Pharma colour palette is retained as the brand theme only. Street address is a `[Street address]` placeholder.
 - **Photos** are free Unsplash images, hot-linked from `images.unsplash.com` (Unsplash licence: free for commercial use, no attribution required; a credit link is in the footer). They need an internet connection to display. Before launch, download and self-host them under `assets/img/photos/`, or replace with your own photography — the slots are the `<img>` tags on each page.
 
 ## Brand
