@@ -201,3 +201,7 @@
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 #packages, #how, #who { scroll-margin-top: 90px; }
+
+/* Tab photos are served pre-cropped around faces (16:9) */
+.hm-panel img { object-position: center; aspect-ratio: 16/9; }
+@media (min-width: 761px) { .hm-panel img { aspect-ratio: auto; } }
