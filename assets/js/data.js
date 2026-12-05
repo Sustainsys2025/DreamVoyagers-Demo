@@ -6,9 +6,9 @@ DV.config = {
   brand: 'ArrivalMates',
   tagline: 'Your first week in New Zealand, taken care of.',
   city: 'Auckland',
-  whatsapp: '6421000000',                 // placeholder — replace with WhatsApp Business number (international format, no +)
+  whatsapp: '64226750050',                // WhatsApp number, international format, no +
   email: 'hello@arrivalmates.nz',     // placeholder
-  phone: '+64 9 000 0000',                // placeholder
+  phone: '+64 22 675 0050',
   address: '[Street address], Auckland',
   hours: 'Mon–Sat, 8am–8pm NZT · WhatsApp monitored 7 days',
   currency: 'NZD',
