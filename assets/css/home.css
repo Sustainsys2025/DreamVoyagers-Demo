@@ -206,17 +206,16 @@
 .hm-panel img { object-position: center; aspect-ratio: 16/9; }
 @media (min-width: 761px) { .hm-panel img { aspect-ratio: auto; } }
 
-/* Hero: Auckland skyline with the people photo inset (Dec 2026) */
+/* Hero: one Auckland skyline photo with location label; arrival card hangs off the bottom-left (Dec 2026) */
 .hm-art { margin-bottom: 1.5rem; }
 .hm-place { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: .35rem; background: rgba(255,255,255,.94); color: var(--navy); border-radius: var(--r-pill); padding: .3rem .7rem .3rem .5rem; font-size: .8rem; font-weight: 600; box-shadow: 0 2px 8px rgba(20,42,79,.15); }
 .hm-place svg { width: 15px; height: 15px; color: var(--coral, #E8613F); }
-.hm-art > img.hm-people { position: absolute; right: -14px; bottom: -22px; width: 46%; aspect-ratio: 4/3; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(20,42,79,.22); }
+.hm-art > img:first-child { object-position: center 55%; aspect-ratio: 1/0.85; }
 .hm-ticket { bottom: -22px; }
-.hm-art > img:first-child { object-position: center 28%; aspect-ratio: 1/0.85; }
 @media (max-width: 900px) {
   .hm-art { margin-bottom: 2.25rem; }
-  .hm-art > img.hm-people { right: 8px; bottom: -30px; width: 40%; border-width: 3px; }
-  .hm-ticket { left: 8px; bottom: -30px; max-width: 54%; }
+  .hm-art > img:first-child { aspect-ratio: 4/3; }
+  .hm-ticket { left: 8px; bottom: -30px; max-width: 62%; }
   .hm-ticket .tags { display: none; }
   .hm-ticket .top { flex-direction: column; gap: 0; }
 }
