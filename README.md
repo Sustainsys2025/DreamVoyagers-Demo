@@ -36,3 +36,6 @@ WhatsApp number, phone, emails and hours (`assets/js/data.js` → `DV.config`), 
 
 ## Moving to production
 The structure maps 1:1 onto the proposed Next.js build: pages → routes, `data.js` → database tables (packages, bookings, payments, notes, status history), `checkout.html` → Stripe Checkout + verified webhook, admin → authenticated routes. Nothing here should be deployed as-is: there is no server, no real payment, and admin "login" is cosmetic.
+
+## Publishing (Dec 2026)
+Pushes to `main` here are copied by `.github/workflows/mirror.yml` to the private repo `sevantahealth-UK/arrivalmates-web`, which Vercel deploys to arrivalmates.nz. The job needs the `MIRROR_TOKEN` repository secret (a fine-grained token with Contents read/write on `arrivalmates-web`); when it expires, create a new one and update the secret.
