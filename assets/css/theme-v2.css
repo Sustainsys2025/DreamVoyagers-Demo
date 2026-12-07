@@ -277,3 +277,15 @@ h2 { font-size: clamp(1.35rem, 2vw, 1.65rem); letter-spacing: -.01em; }
   .nav.open .nav-links { display: flex; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; background: #fff; padding: 1rem; border-bottom: 1px solid var(--line); box-shadow: var(--shadow-2); }
   .nav.open .nav-links a { font-size: 1rem; padding: .7rem .8rem; }
 }
+
+/* Customer sign-in visible at every width (Dec 2026) */
+.topbar-links a .acct-text { display: inline; }
+.topbar .acct-link { font-weight: 500; }
+@media (min-width: 1181px) { .topbar .acct-link { display: none; } }
+.nav-links .nav-acct { display: none; }
+@media (max-width: 1180px) {
+  .nav.open .nav-links .nav-acct { display: block; border-top: 1px solid var(--line); margin-top: .4rem; padding-top: .4rem; }
+  .nav.open .nav-links .nav-acct a { color: var(--teal-dark); font-weight: 600; }
+}
+@media (max-width: 700px) { .topbar .acct-link { padding: .2rem .5rem; } }
+@media (max-width: 480px) { .topbar .tb-lead { display: none; } }

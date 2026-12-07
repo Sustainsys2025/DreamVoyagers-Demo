@@ -63,7 +63,8 @@
     $$('[data-faqs]').forEach(el => { el.innerHTML = DV.faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''); });
     // account link in header
     const me = DV.auth.current();
-    $$('[data-account-link]').forEach(a => { if (me) { a.textContent = 'My journey'; a.href = DV.rel() + 'journey.html'; } });
+    $$('[data-account-link]').forEach(a => { if (me) { (a.querySelector('[data-account-text]') || a).textContent = 'My journey'; a.href = DV.rel() + 'journey.html'; } });
+    $$('[data-account-link-keep]').forEach(a => { if (me) { a.textContent = 'Open my journey'; a.href = DV.rel() + 'journey.html'; } });
     // year
     $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
   });

@@ -219,3 +219,6 @@
   .hm-ticket .tags { display: none; }
   .hm-ticket .top { flex-direction: column; gap: 0; }
 }
+
+.hm-booked { margin: .9rem 0 0; font-size: .9rem; color: var(--ink-2); }
+.hm-booked a { font-weight: 600; }
