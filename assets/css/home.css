@@ -222,3 +222,6 @@
 
 .hm-booked { margin: .9rem 0 0; font-size: .9rem; color: var(--ink-2); }
 .hm-booked a { font-weight: 600; }
+
+/* Trust band without a testimonial */
+.hm-trust-sec .hm-trustrow { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
