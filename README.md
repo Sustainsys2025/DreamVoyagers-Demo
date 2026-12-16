@@ -39,3 +39,6 @@ The structure maps 1:1 onto the proposed Next.js build: pages → routes, `data.
 
 ## Publishing (Dec 2026)
 Pushes to `main` here are copied by `.github/workflows/mirror.yml` to the private repo `sevantahealth-UK/arrivalmates-web`, which Vercel deploys to arrivalmates.nz. The job needs the `MIRROR_TOKEN` repository secret (a fine-grained token with Contents read/write on `arrivalmates-web`); when it expires, create a new one and update the secret.
+
+## Accounts and data (Dec 2026)
+Sign-in, bookings, enquiries and the staff dashboard use Supabase project `arrivalmates` (ref `ucnldyuxatvxgzgbpblw`, Sydney). The key in `assets/js/data.js` is the public publishable key; data is protected by row-level security. Staff access = an email listed in the `staff_emails` table. Checkout still records a **test** payment only (no money taken) until Stripe is connected.

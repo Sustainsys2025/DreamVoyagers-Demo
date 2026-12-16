@@ -10,11 +10,11 @@
 <meta property="og:description" content="Checkout.">
 <link rel="icon" href="./assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="./assets/css/styles.css?v=20261207">
-<link rel="stylesheet" href="./assets/css/theme-v2.css?v=20261207">
+<link rel="stylesheet" href="./assets/css/styles.css?v=20261216">
+<link rel="stylesheet" href="./assets/css/theme-v2.css?v=20261216">
 </head>
 <body class="checkout" data-root="./">
-<script src="./assets/js/data.js?v=20261207"></script><script src="./assets/js/app.js?v=20261207"></script>
+<script src="./assets/js/vendor/supabase-2.119.2.js"></script><script src="./assets/js/data.js?v=20261216"></script><script src="./assets/js/app.js?v=20261216"></script>
 
 <div class="co-wrap">
   <aside class="co-left">
@@ -43,10 +43,10 @@
   </main>
 </div>
 <script>
-(function(){ const ref=DV.qs('ref'); const b=DV.store.get(ref); if(!b){ document.querySelector('.co-form').innerHTML='<div class="alert alert-warn">Booking not found. <a href="book.html">Start a booking</a>.</div>'; return; }
+(async function(){ const ref=DV.qs('ref'); const me=await DV.user(); if(!me){ location.replace('account.html?next='+encodeURIComponent('checkout.html?ref='+(ref||''))); return; } let b=null; try{ b=await DV.db.get(ref); }catch(e){} if(b&&b.status!=='pending_payment'){ location.replace('booking-confirmed.html?ref='+encodeURIComponent(b.ref)); return; } if(!b){ document.querySelector('.co-form').innerHTML='<div class="alert alert-warn">Booking not found. <a href="book.html">Start a booking</a>.</div>'; return; }
   const p=DV.pkg(b.pkg); document.getElementById('co-ref').textContent=b.ref; document.getElementById('co-cancel').href='payment-cancelled.html?ref='+b.ref;
   document.getElementById('co-amount').textContent=DV.money(b.total); document.getElementById('co-pay-amt').textContent=DV.money(b.total);
-  document.getElementById('co-items').innerHTML=`<div class="item"><span>${p.name}<small>${p.days} · ${b.traveller.name}</small></span><span>${DV.money(p.price)}</span></div>`+b.addons.map(a=>{const x=DV.addon(a);return `<div class="item"><span>${x.name}</span><span>${DV.money(x.price)}</span></div>`}).join('')+`<div class="item"><span>Total due (incl. GST)</span><b>${DV.money(b.total)}</b></div>`;
+  document.getElementById('co-items').innerHTML=`<div class="item"><span>${p.name}<small>${p.days} · ${DV.esc(b.traveller.name)}</small></span><span>${DV.money(p.price)}</span></div>`+b.addons.map(a=>{const x=DV.addon(a);return `<div class="item"><span>${x.name}</span><span>${DV.money(x.price)}</span></div>`}).join('')+`<div class="item"><span>Total due (incl. GST)</span><b>${DV.money(b.total)}</b></div>`;
   document.getElementById('c-email').value=b.booker.email; document.getElementById('c-name').value=b.booker.name;
   document.getElementById('c-num').addEventListener('input', e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim(); });
   document.getElementById('co').addEventListener('submit', e=>{ e.preventDefault(); const num=document.getElementById('c-num').value.replace(/\s/g,''); const fd=document.getElementById('c-num').closest('.field');
@@ -54,9 +54,7 @@
     const btn=document.getElementById('co-pay'); btn.disabled=true; btn.textContent='Processing…';
     setTimeout(()=>{ if(num==='4000000000000002'){ btn.disabled=false; btn.innerHTML='Pay '+DV.money(b.total); fd.classList.add('error'); fd.querySelector('.err').textContent='Your card was declined. Try another card — your booking is still held.'; return; }
       // In production this transition happens server-side on Stripe's verified webhook, never from the browser.
-      b.payment={status:'succeeded', id:'pi_demo_'+Math.random().toString(36).slice(2,8), method:(num.startsWith('4')?'Visa':'Mastercard')+' •••• '+num.slice(-4), paidAt:new Date().toISOString()};
-      DV.setStatus(b,'paid','system','Payment confirmation'); b.emails.push([new Date().toISOString(),'Welcome & next steps']); DV.store.put(b);
-      location.href='booking-confirmed.html?ref='+encodeURIComponent(b.ref); }, 1400); });
+      DV.db.pay(b.ref,(num.startsWith('4')?'Visa':'Mastercard')+' •••• '+num.slice(-4)).then(()=>{ location.href='booking-confirmed.html?ref='+encodeURIComponent(b.ref); }).catch(()=>{ btn.disabled=false; btn.innerHTML='Pay '+DV.money(b.total); DV.toast('Payment could not be recorded. Please try again.'); }); }, 900); });
 })();
 </script>
 </body></html>

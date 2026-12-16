@@ -1,4 +1,4 @@
-/* ArrivalMates — shared behaviour (prototype). Data persists in localStorage. */
+/* ArrivalMates — shared behaviour. Accounts and bookings are stored in Supabase. */
 (function () {
   const DV = window.DV;
   const $ = (s, r = document) => r.querySelector(s);
@@ -14,28 +14,29 @@
   DV.rel = () => (document.body.dataset.root || './');
   DV.wa = (text) => `https://wa.me/${DV.config.whatsapp}?text=${encodeURIComponent(text || 'Hi ArrivalMates, I have a question about arriving in Auckland.')}`;
 
-  /* ---- storage ---- */
-  const KEY = 'dv_bookings_v1';
-  DV.store = {
-    all() { let b = null; try { b = JSON.parse(localStorage.getItem(KEY)); } catch (e) { } if (!b) { b = DV.seedBookings(); this.save(b); } return b; },
-    save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { } },
-    get(ref) { return this.all().find(b => b.ref === ref); },
-    put(b) { const list = this.all(); const i = list.findIndex(x => x.ref === b.ref); if (i >= 0) list[i] = b; else list.unshift(b); this.save(list); return b; },
-    reset() { try { localStorage.removeItem(KEY); } catch (e) { } },
-    nextRef() { const list = this.all(); const nums = list.map(b => parseInt(b.ref.split('-').pop(), 10)).filter(n => !isNaN(n)); const n = (nums.length ? Math.max(...nums) : 100) + 1; return `${DV.config.refPrefix}-${new Date().getFullYear()}-${String(n).padStart(5, '0')}`; }
+  DV.esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---- Supabase: accounts and data ---- */
+  DV.sb = window.supabase.createClient(DV.config.supabaseUrl, DV.config.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  DV.user = async () => { const { data } = await DV.sb.auth.getSession(); return data.session ? data.session.user : null; };
+  DV.displayName = u => u ? ((u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || (u.email || '').split('@')[0]) : '';
+  DV.safeNext = n => (n && /^[a-z0-9\-]+\.html([?#].*)?$/i.test(n)) ? n : null;
+  DV.isStaff = async () => { const { data, error } = await DV.sb.rpc('is_staff'); return !error && data === true; };
+  const must = r => { if (r.error) throw r.error; return r.data; };
+  DV.db = {
+    mine: async () => must(await DV.sb.from('bookings').select('*').order('created', { ascending: false })),
+    all: async () => must(await DV.sb.from('bookings').select('*').order('created', { ascending: false })),
+    get: async ref => { const r = await DV.sb.from('bookings').select('*').eq('ref', ref).maybeSingle(); return must(r); },
+    create: async b => must(await DV.sb.from('bookings').insert(b).select('*').single()),
+    update: async (ref, patch) => must(await DV.sb.from('bookings').update(patch).eq('ref', ref).select('*').single()),
+    pay: async (ref, method) => must(await DV.sb.rpc('record_test_payment', { p_ref: ref, p_method: method })),
+    flight: async (ref, flight) => must(await DV.sb.rpc('update_my_flight', { p_ref: ref, p_flight: flight })),
+    enquire: async e => { const r = await DV.sb.from('enquiries').insert(e); if (r.error) throw r.error; },
+    enquiries: async () => must(await DV.sb.from('enquiries').select('*').order('created_at', { ascending: false }))
   };
-  /* ---- prototype accounts (localStorage only; any password accepted) ---- */
-  const UKEY = 'dv_users_v1', SKEY = 'dv_session_v1', LKEY = 'dv_links_v1';
-  DV.auth = {
-    users() { try { return JSON.parse(localStorage.getItem(UKEY)) || []; } catch (e) { return []; } },
-    find(email) { return this.users().find(u => u.email === (email || '').toLowerCase()); },
-    register(u) { const list = this.users().filter(x => x.email !== u.email); list.push(u); localStorage.setItem(UKEY, JSON.stringify(list)); },
-    signIn(u) { localStorage.setItem(SKEY, JSON.stringify({ email: u.email, name: u.name })); },
-    signOut() { localStorage.removeItem(SKEY); },
-    current() { try { return JSON.parse(localStorage.getItem(SKEY)); } catch (e) { return null; } },
-    links() { try { return JSON.parse(localStorage.getItem(LKEY)) || []; } catch (e) { return []; } },
-    link(ref) { const l = this.links(); if (l.indexOf(ref) < 0) l.push(ref); localStorage.setItem(LKEY, JSON.stringify(l)); }
-  };
+  DV.requireStaff = async () => { const u = await DV.user(); if (!u || !(await DV.isStaff())) { location.replace('login.html'); return null; } DV.$$('[data-staff-name]').forEach(el => el.textContent = DV.displayName(u)); return u; };
+  DV.payLabel = p => !p ? '—' : p.status === 'test' ? 'Test payment — no money taken' : p.status === 'succeeded' ? (p.method || 'Paid') : p.status;
+
   DV.calcTotal = (pkgId, addons) => (DV.pkg(pkgId)?.price || 0) + (addons || []).reduce((s, a) => s + (DV.addon(a)?.price || 0), 0);
   DV.setStatus = (b, status, by, notify) => { b.status = status; b.history = b.history || []; b.history.push([new Date().toISOString(), status, by || 'system']); if (notify) { b.emails = b.emails || []; b.emails.push([new Date().toISOString(), notify]); } return b; };
 
@@ -62,9 +63,11 @@
     // FAQ
     $$('[data-faqs]').forEach(el => { el.innerHTML = DV.faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''); });
     // account link in header
-    const me = DV.auth.current();
-    $$('[data-account-link]').forEach(a => { if (me) { (a.querySelector('[data-account-text]') || a).textContent = 'My journey'; a.href = DV.rel() + 'journey.html'; } });
-    $$('[data-account-link-keep]').forEach(a => { if (me) { a.textContent = 'Open my journey'; a.href = DV.rel() + 'journey.html'; } });
+    DV.user().then(me => {
+      if (!me) return;
+      $$('[data-account-link]').forEach(a => { (a.querySelector('[data-account-text]') || a).textContent = 'My journey'; a.href = DV.rel() + 'journey.html'; });
+      $$('[data-account-link-keep]').forEach(a => { a.textContent = 'Open my journey'; a.href = DV.rel() + 'journey.html'; });
+    });
     // year
     $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
   });

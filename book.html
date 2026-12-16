@@ -10,11 +10,11 @@
 <meta property="og:description" content="Book an ArrivalMates arrival package for Auckland.">
 <link rel="icon" href="./assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="./assets/css/styles.css?v=20261207">
-<link rel="stylesheet" href="./assets/css/theme-v2.css?v=20261207">
+<link rel="stylesheet" href="./assets/css/styles.css?v=20261216">
+<link rel="stylesheet" href="./assets/css/theme-v2.css?v=20261216">
 </head>
 <body class="" data-root="./">
-<script src="./assets/js/data.js?v=20261207"></script><script src="./assets/js/app.js?v=20261207"></script>
+<script src="./assets/js/vendor/supabase-2.119.2.js"></script><script src="./assets/js/data.js?v=20261216"></script><script src="./assets/js/app.js?v=20261216"></script>
 
 <div class="topbar"><div class="container"><span><span class="tb-lead">Arriving in Auckland? </span>Book before you fly — New Zealand is waiting for you!</span><span class="topbar-links"><a data-wa href="#"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5l1-1.5-2-1-1 1a5 5 0 0 1-3-3l1-1-1-2z"/></svg> <span>WhatsApp us</span></a><a class="team-link acct-link" href="./account.html" data-account-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> <span class="acct-text" data-account-text>Sign in</span></a></span></div></div>
 <header class="site-header">
@@ -136,8 +136,11 @@
 </footer>
 <a class="wa-float" data-wa href="#"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3 3.5 6.5 6.5 6.5l1-1.5-2-1-1 1a5 5 0 0 1-3-3l1-1-1-2z"/></svg><span>Chat on WhatsApp</span></a>
 <script>
-(function(){
+(async function(){
   const $=DV.$, $$=DV.$$; let step=1; const form=$('#booking');
+  const me=await DV.user();
+  if(!me){ location.replace('account.html?next='+encodeURIComponent('book.html'+location.search)+'&from=book'); return; }
+  if(!$('#b-name').value) $('#b-name').value=DV.displayName(me); if(!$('#b-email').value) $('#b-email').value=me.email;
   const pre=DV.qs('package'); if(pre && form.querySelector(`input[name=pkg][value="${pre}"]`)) form.querySelector(`input[name=pkg][value="${pre}"]`).checked=true;
   const preA=DV.qs('addon'); if(preA && form.querySelector(`input[name=addon][value="${preA}"]`)) form.querySelector(`input[name=addon][value="${preA}"]`).checked=true;
   const sel=()=>({pkg: form.querySelector('input[name=pkg]:checked').value, addons: $$('input[name=addon]:checked',form).map(i=>i.value)});
@@ -155,15 +158,16 @@
     $('#back').hidden = n===1; $('#next').hidden = n===4; $('#pay').hidden = n!==4; if(n===4) review(); window.scrollTo({top: form.getBoundingClientRect().top+window.scrollY-110, behavior:'smooth'}); }
   $('#next').addEventListener('click', ()=>{ if(validate(step)) go(step+1); });
   $('#back').addEventListener('click', ()=> go(step-1));
-  form.addEventListener('submit', e=>{ e.preventDefault(); if(!$('#consent').checked){ DV.toast('Please confirm you have read the terms.'); return; }
+  form.addEventListener('submit', async e=>{ e.preventDefault(); if(!$('#consent').checked){ DV.toast('Please confirm you have read the terms.'); return; }
     const s=sel(); const same=$('#same').checked; const v=id=>$('#'+id).value;
-    const b={ ref: DV.store.nextRef(), status:'pending_payment', pkg:s.pkg, addons:s.addons, total: DV.calcTotal(s.pkg,s.addons), created:new Date().toISOString(),
+    const b={ pkg:s.pkg, addons:s.addons,
       booker:{name:v('b-name'),email:v('b-email'),phone:v('b-phone'),country:v('b-country'),sameAsTraveller:same},
       traveller:{name: same?v('b-name'):v('t-name'), email: same?v('b-email'):v('t-email'), phone: same?v('b-phone'):v('t-phone'), nationality: same?v('b-country'):v('t-nat'), dob:v('t-dob'), institution:v('t-inst'), diet:v('t-diet'), access:v('t-access')},
       arrival:{date:v('a-date'),flight:v('a-flight'),time:v('a-time'),airport:v('a-airport'),notes:v('a-notes')},
-      payment:{status:'pending', id:'cs_demo_'+Math.random().toString(36).slice(2,8), method:'', paidAt:null},
-      milestones:{}, history:[[new Date().toISOString(),'pending_payment','system']], notes:[], emails:[[new Date().toISOString(),'Booking acknowledgement']] };
-    DV.store.put(b); location.href='checkout.html?ref='+encodeURIComponent(b.ref); });
+    };
+    const btn=$('#pay'); btn.disabled=true;
+    try{ const saved=await DV.db.create(b); location.href='checkout.html?ref='+encodeURIComponent(saved.ref); }
+    catch(err){ btn.disabled=false; DV.toast('We could not save your booking. Please try again, or message us on WhatsApp.'); } });
 })();
 </script>
 </body>
