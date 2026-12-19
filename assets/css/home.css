@@ -11,7 +11,7 @@
 
 .hm-art { position: relative; }
 .hm-art > img { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: var(--r-md); display: block; }
-.hm-ticket { position: absolute; left: -16px; bottom: 20px; background: #fff; border-radius: var(--r-md); box-shadow: 0 8px 24px rgba(20,42,79,.18); padding: .8rem .95rem; width: 250px; display: grid; gap: .5rem; border: 1px solid var(--line); }
+.hm-ticket { position: absolute; left: -16px; bottom: 20px; background: #fff; border-radius: var(--r-md); box-shadow: 0 8px 24px rgba(16,27,59,.18); padding: .8rem .95rem; width: 250px; display: grid; gap: .5rem; border: 1px solid var(--line); }
 .hm-ticket .top { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .hm-ticket .top strong { font-family: var(--font-display); color: var(--navy); font-size: .95rem; }
 .hm-ticket .top span { font-size: .72rem; color: var(--ink-2); }
@@ -19,7 +19,7 @@
 .hm-ticket .host img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; }
 .hm-ticket .host small { display: block; color: var(--ink-2); font-size: inherit; }
 .hm-ticket .tags { display: flex; gap: .35rem; flex-wrap: wrap; }
-.hm-ticket .tags span { display: inline-flex; align-items: center; gap: .25rem; background: var(--fern-tint); color: #4F6A1E; border-radius: var(--r-sm); padding: .15rem .45rem; font-size: .72rem; font-weight: 500; }
+.hm-ticket .tags span { display: inline-flex; align-items: center; gap: .25rem; background: var(--fern-tint); color: #16309E; border-radius: var(--r-sm); padding: .15rem .45rem; font-size: .72rem; font-weight: 500; }
 .hm-ticket .tags svg { width: 11px; height: 11px; }
 @media (max-width: 900px) { .hm-hero-grid { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.25rem 0 1.5rem; } .hm-art { order: -1; } .hm-art > img { aspect-ratio: 16/10; } .hm-ticket { position: absolute; left: 10px; bottom: 10px; width: auto; max-width: calc(100% - 20px); padding: .6rem .75rem; } .hm-ticket .tags { display: none; } .hm-hero h1 { font-size: 1.85rem; max-width: none; margin: .7rem 0 .6rem; } .launch-note { font-size: .8rem; } .hm-facts { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .75rem; font-size: .84rem; } .hm-facts li { align-items: flex-start; } .hm-facts svg { margin-top: .2rem; } }
 @media (max-width: 700px) { .hm-india { padding: .85rem 0; } .hm-india .container { gap: .5rem .75rem; } .hm-india .chips { gap: .35rem; } .hm-india .chip { padding: .35rem .6rem; font-size: .82rem; } .hm-head { margin-bottom: 1rem; } .hm-day { padding: .75rem; } .hm-pkg { padding: 1.1rem; } .hm-quote { grid-template-columns: 44px 1fr; gap: .9rem; } .hm-quote img { width: 44px; height: 44px; } .hm-quote blockquote { font-size: 1.02rem; } }
@@ -41,9 +41,9 @@
 .hm-day { background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); padding: .9rem .85rem; display: grid; gap: .45rem; }
 .hm-day .ico { width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--teal-tint); color: var(--teal-dark); display: grid; place-items: center; }
 .hm-day .ico svg { width: 20px; height: 20px; }
-.hm-day .ico.blue { background: #EEF1FB; color: var(--blue); }
+.hm-day .ico.blue { background: #E7ECFB; color: var(--blue); }
 .hm-day .ico.sun { background: #FFF4DD; color: #8A6200; }
-.hm-day .ico.fern { background: var(--fern-tint); color: #5F7A2A; }
+.hm-day .ico.fern { background: var(--fern-tint); color: #16309E; }
 .hm-day .lbl { font-size: .75rem; font-weight: 600; color: var(--ink-3); }
 .hm-day .txt { font-size: .9rem; color: var(--navy); font-weight: 500; line-height: 1.3; }
 @media (max-width: 1000px) { .hm-week { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -182,7 +182,7 @@
 .hm-trust-sec { padding: 1.75rem 0; }
 .hm-trustrow { list-style: none; margin: 0 0 1.5rem; padding: 0 0 1.5rem; border-bottom: 1px solid rgba(255,255,255,.14); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem 1.5rem; }
 .hm-trustrow li { display: flex; gap: .6rem; align-items: center; font-size: .92rem; color: #fff; font-weight: 500; }
-.hm-trustrow svg { width: 22px; height: 22px; flex: none; color: #7FD8CC; }
+.hm-trustrow svg { width: 22px; height: 22px; flex: none; color: #FFC533; }
 @media (max-width: 900px) { .hm-trustrow { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 440px) { .hm-trustrow li { font-size: .84rem; align-items: flex-start; } }
 .hm-trust-sec .hm-quote { max-width: 760px; }
@@ -191,7 +191,7 @@
 
 .hm-sticky { display: none; }
 @media (max-width: 700px) {
-  .hm-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(20,42,79,.1); padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); align-items: center; justify-content: space-between; gap: .75rem; font-size: .9rem; color: var(--ink-2); }
+  .hm-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(16,27,59,.1); padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); align-items: center; justify-content: space-between; gap: .75rem; font-size: .9rem; color: var(--ink-2); }
   .hm-sticky b { color: var(--navy); font-family: var(--font-display); font-size: 1.05rem; }
   .hm-sticky .btn { min-height: 44px; display: inline-flex; align-items: center; }
   body.home { padding-bottom: 4.25rem; }
@@ -208,7 +208,7 @@
 
 /* Hero: one Auckland skyline photo with location label; arrival card hangs off the bottom-left (Dec 2026) */
 .hm-art { margin-bottom: 4.5rem; }
-.hm-place { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: .35rem; background: rgba(255,255,255,.94); color: var(--navy); border-radius: var(--r-pill); padding: .3rem .7rem .3rem .5rem; font-size: .8rem; font-weight: 600; box-shadow: 0 2px 8px rgba(20,42,79,.15); }
+.hm-place { position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: .35rem; background: rgba(255,255,255,.94); color: var(--navy); border-radius: var(--r-pill); padding: .3rem .7rem .3rem .5rem; font-size: .8rem; font-weight: 600; box-shadow: 0 2px 8px rgba(16,27,59,.15); }
 .hm-place svg { width: 15px; height: 15px; color: var(--coral, #E8613F); }
 .hm-art > img:first-child { object-position: center 55%; aspect-ratio: 1/0.85; }
 .hm-ticket { bottom: -64px; }
@@ -225,3 +225,9 @@
 
 /* Trust band without a testimonial */
 .hm-trust-sec .hm-trustrow { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+
+/* ---- Navy / blue / yellow theme (Dec 2026) ---- */
+.hm-hero h1 em { display: inline-block; background: var(--sun); color: var(--navy); padding: 0 .22em .06em; border-radius: 10px; line-height: 1.05; }
+.hm-kicker { display: inline-block; background: var(--navy); color: var(--sun); padding: .35rem .7rem; border-radius: 6px; }
+.hm-place svg { color: var(--teal); }
+.hm-pkg.featured { border-color: var(--navy); }
